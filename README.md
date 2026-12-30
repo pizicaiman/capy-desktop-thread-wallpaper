@@ -63,6 +63,20 @@ powershell -ExecutionPolicy Bypass -File .\revert.ps1
 The scripts default to `%LOCALAPPDATA%\Programs\Capy\resources\renderer`; pass
 `-RendererDir` if Capy is installed elsewhere.
 
+## Screenshots
+
+Native dashboard background (works out of the box):
+
+![Native dashboard background](docs/native-dashboard-wallpaper.jpg)
+
+Before the patch — thread page has no wallpaper:
+
+![Thread page before patch](docs/before-thread-no-wallpaper.jpg)
+
+After the patch — same wallpaper behind the thread panel:
+
+![Thread page after patch](docs/after-thread-with-wallpaper.jpg)
+
 ## Verification
 
 - Before: opening a thread shows a solid dark panel even with a wallpaper set.
