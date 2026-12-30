@@ -1,0 +1,33 @@
+/* Capy desktop thread-page wallpaper patch.
+   Capy's native "Dashboard background" wallpaper is only rendered on the home
+   screen (HomeFabric is mounted by HomePage only). This stylesheet puts the
+   same wallpaper behind the main thread panel and keeps the sidebar untouched.
+   __WALLPAPER_DATA_URL__ is filled in by build-css.mjs. */
+
+html,
+body {
+  background: transparent !important;
+}
+
+div.flex.h-dvh.w-full.overflow-hidden.bg-chrome {
+  background-color: transparent !important;
+}
+
+div.overflow-clip.bg-panel {
+  background-color: color-mix(in srgb, var(--panel) 62%, transparent) !important;
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--panel) 55%, transparent) 0%,
+      color-mix(in srgb, var(--panel) 80%, transparent) 55%,
+      var(--panel) 100%
+    ),
+    url("__WALLPAPER_DATA_URL__") !important;
+  background-size: cover, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+}
+
+div.absolute.flex.min-h-0.min-w-0.flex-col.overflow-hidden.bg-panel {
+  background-color: transparent !important;
+}
